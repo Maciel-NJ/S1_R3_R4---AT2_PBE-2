@@ -1,83 +1,103 @@
-export class Produto{ 
+export class Produto {
     #id;
     #idCategoria;
     #nome;
     #valor;
-    #caminhoImagem;
-    #dataCad; 
-    
-    constructor( pIdCategoria, pNome, pValor, pCaminhoImagem, pId ){
+    #caminhoImage;
+    #dataCad;
+
+    constructor(pIdCategoria, pNome, pValor, pCaminhoImage, pId) {
         this.idCategoria = pIdCategoria;
-        this.nome = pNome; 
+        this.nome = pNome;
         this.valor = pValor;
-        this.caminhoImagem = pCaminhoImagem;
-        this.id = pId; 
+        this.caminhoImage = pCaminhoImage;
+        this.id = pId;
     }
 
-    get idCategoria(){
+    get idCategoria() {
         return this.#idCategoria;
-    }   
-    set idCategoria(value){
+    }
+
+    set idCategoria(value) {
         this.#validarIdCategoria(value);
-        this.#idCategoria = value; 
-    }   
-    get nome(){
+        this.#idCategoria = value;
+    }
+
+    get nome() {
         return this.#nome;
     }
-    set nome(value){
-        this.#validarNome(value); 
-        this.#nome = value; 
+
+    set nome(value) {
+        this.#validarNome(value);
+        this.#nome = value;
     }
-    get valor(){
+
+    get valor() {
         return this.#valor;
     }
-    set valor(value){
+
+    set valor(value) {
         this.#validarValor(value);
-        this.#valor = value; 
+        this.#valor = value;
     }
-    get caminhoImagem(){
-        return this.#caminhoImagem;
+
+    get caminhoImage() {
+        return this.#caminhoImage;
     }
-    set caminhoImagem(value){
-        this.#validarCaminhoImagem(value);
-        this.#caminhoImagem = value; 
+
+    set caminhoImage(value) {
+        this.#validarCaminhoImage(value);
+        this.#caminhoImage = value;
     }
-    get id(){
+
+    get id() {
         return this.#id;
     }
-    set id(value){
+
+    set id(value) {
         this.#validarId(value);
-        this.#id = value; 
+        this.#id = value;
     }
-    #validarIdCategoria(value){ 
-        if(value <= 0 ){
-            throw new Error('O valor do ID da categoria não corresponde ao necessário.');
-        }   
-    }
-    #validarNome(value){
-        if(!value || value.trim().length < 3 || value.trim().length > 150){
-            throw new Error('O campo nome é obrigatório e deve conter entre 3 e 150 caracteres.');
+
+    #validarIdCategoria(value) { //valor não pode ser nulo
+        if (value <= 0) {
+            throw new Error('O valor do ID da categoria não corresponde ao esperado!');
         }
     }
-    #validarValor(value){
-        if(value <= 0){
-            throw new Error('O campo valor é obrigatório, e deve ser positivo!');
+
+    #validarNome(value) {
+
+        if (!value || value.trim().length < 3 || value.trim().length > 45) {
+
+            throw new Error('O campo nome é obrigatório e deve conter entre 3 e 45 caracteres!');
+        }
+
+    }
+
+    #validarValor(value) {
+        if (value <= 0) {
+            throw new Error('O campo valor é obrigatório e deve ser maior que zero!');
         }
     }
-    #validarCaminhoImagem(value){
-        if(value && (value.trim().length < 10 || value.trim().length > 255)){
-            throw new Error('O campo caminho da imagem deve conter entre 10 e 255 caracteres.');
+
+    #validarCaminhoImage(value) {
+        if (value && (value.trim().length < 5 || value.trim().length > 250)) {
+            throw new Error('O campo caminho da imagem deve conter entre 5 e 250 caracteres!');
         }
     }
-    #validarId(value){ 
-        if(value && value <= 0 ){
-            throw new Error('O campo ID deve ser um número positivo.');
+
+    #validarId(value) { //valor não pode ser nulo
+        if (value && value <= 0) {
+            throw new Error('O valor do ID não corresponde ao esperado!');
         }
     }
-    static criar(dados){
-        return new Produto(dados.idCategoria, dados.nome, dados.valor, dados.caminhoImagem, null); 
+
+
+    static criar(dados) {
+        return new Produto(dados.idCategoria, dados.nome, dados.valor, dados.caminhoImage, null); //id é nulo, pois o banco de dados irá gerar um id automático para o produto criado
     }
-    static editar(dados, id){
-        return new Produto(dados.idCategoria, dados.nome, dados.valor, dados.caminhoImagem, id);
+
+    static editar(dados, id) {
+        return new Produto(dados.idCategoria, dados.nome, dados.valor, dados.caminhoImage, id);
     }
 }

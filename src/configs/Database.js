@@ -1,7 +1,7 @@
 import mysql from 'mysql2/promise';
 import 'dotenv/config';
 
-//Padrão de projeto utilizado na classe de conexão com o banco de dados: SINGLEFTON
+//padrão de projeto utilizado na classe de conexão com o banco de dados: SINGLEFTON
 class Database {
     static #instance = null;
     #pool = null;

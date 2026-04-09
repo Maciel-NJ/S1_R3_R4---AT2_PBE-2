@@ -1,0 +1,284 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: S1_R3_R4 - AT2_PBE 2
+meta:
+  id: wrk_9bf9a6b2d2b147cf8193d6637e73b740
+  created: 1774896309881
+  modified: 1774896309881
+  description: ""
+collection:
+  - name: Produtos
+    meta:
+      id: fld_d426e45414e44b629dedfc93fbe03491
+      created: 1774896404843
+      modified: 1774896441905
+      sortKey: -1774896404843
+      description: ""
+    children:
+      - url: localhost:8080/produtos/2
+        name: Delete
+        meta:
+          id: req_66c539bb57054a5aa8d1207ace7d637b
+          created: 1774896412137
+          modified: 1775760203182
+          isPrivate: false
+          description: ""
+          sortKey: -1774896438719
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/produtos
+        name: Atualizar
+        meta:
+          id: req_e51cfaccc04e46b99f6e28753424ac70
+          created: 1774896417127
+          modified: 1775761070127
+          isPrivate: false
+          description: ""
+          sortKey: -1774896438819
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome": "Xícara",
+            	"valor": 22
+            	
+            }
+        parameters:
+          - name: id
+            value: "2"
+            description: ""
+            disabled: false
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/produtos
+        name: Inserir
+        meta:
+          id: req_3d153e84fc054b1a85d48e9426673af8
+          created: 1774896421271
+          modified: 1775760517244
+          isPrivate: false
+          description: ""
+          sortKey: -1774896439019
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: idCategoria
+              value: "3"
+              description: ""
+              disabled: false
+            - name: nome
+              value: requeijao
+              description: ""
+              disabled: false
+            - name: valor
+              value: "999.99"
+              description: ""
+              disabled: false
+            - name: image
+              value: ""
+              description: ""
+              disabled: false
+              fileName: C:\Users\41941734812\Downloads\images (2).jpg
+              type: file
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/produtos
+        name: Listar
+        meta:
+          id: req_282dd935b95740089f642878f49b840b
+          created: 1774896426129
+          modified: 1775155767101
+          isPrivate: false
+          description: ""
+          sortKey: -1774896438919
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Categorias
+    meta:
+      id: fld_1a021e1090d440a4b06f644c9542b5ff
+      created: 1774896434262
+      modified: 1774896455529
+      sortKey: -1774896434462
+      description: ""
+    children:
+      - url: localhost:8080/categorias
+        name: Listar
+        meta:
+          id: req_5cb41e793ecb4747840b9ae33b8b89d5
+          created: 1774896330640
+          modified: 1774897391181
+          isPrivate: false
+          description: ""
+          sortKey: -1774896446270
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/categorias
+        name: Inserir
+        meta:
+          id: req_c8cf59ee21a548b7a572902a146979c2
+          created: 1774896337021
+          modified: 1775760376972
+          isPrivate: false
+          description: ""
+          sortKey: -1774896446170
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome":"Ultimate",
+            "descricao":"Produtos quase acabando"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/categorias
+        name: Atualizar
+        meta:
+          id: req_98a619cf8ab8404abfc0b90d94bc8644
+          created: 1774896338700
+          modified: 1775155705013
+          isPrivate: false
+          description: ""
+          sortKey: -1774896446070
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"nome":"Pobre",
+            "descricao":"Produtos baratos com pouca qualidade"
+            	
+            }
+        parameters:
+          - name: id
+            value: "1"
+            description: ""
+            disabled: false
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/categorias/4
+        name: Delete
+        meta:
+          id: req_f511d70e2be041ab804989ef5edf86d7
+          created: 1774896339675
+          modified: 1775153689286
+          isPrivate: false
+          description: ""
+          sortKey: -1774896445970
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/12.3.1
+            description: ""
+            disabled: false
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_e89d3940c5ec99818c857d152d84c6cd6c054323
+    created: 1774896309942
+    modified: 1774896309942
+environments:
+  name: Base Environment
+  meta:
+    id: env_e89d3940c5ec99818c857d152d84c6cd6c054323
+    created: 1774896309898
+    modified: 1774896309898
+    isPrivate: false

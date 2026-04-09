@@ -1,32 +1,33 @@
-import { connection } from '../configs/Database.js';
+import { connection }  from "../configs/Database.js";
 
 const produtoRepository = {
-
-    insert: async (idCategoria, nomeProduto, valor, vinculoImagem) => {
-        const sql = "INSERT INTO produtos (idCategoria, nomeProduto, valorProduto, vinculoImagem) VALUES (?, ?, ?, ?)";
-        const values = [idCategoria, nomeProduto, valor, vinculoImagem];
+    criar: async (produto) => {
+        const sql = 'INSERT INTO produtos (idCategoria, nome, valor, caminhoImagem) VALUES (?,?,?,?)';
+        const values = [produto.idCategoria, produto.nome, produto.valor, produto.caminhoImage];
         const [rows] = await connection.execute(sql, values);
         return rows;
     },
 
-     update: async (idCategoria, nomeProduto, valor, id) => {
-        const sql = "UPDATE produtos SET idCategoria = ?, nomeProduto = ?, valorProduto = ? WHERE id = ?";
-        const values = [idCategoria, nomeProduto, valor, id];
-        const [rows] = await connection.execute(sql, values);
-        return rows;
-},
-    delete: async (id) => {
-        const sql = "DELETE FROM produtos WHERE id = ?";
-        const values = [id];
+    editar: async (produto) => {
+        const sql = 'UPDATE produtos SET nome = ?, valor = ? WHERE id = ?';
+        const values = [produto.nome, produto.valor, produto.id];
         const [rows] = await connection.execute(sql, values);
         return rows;
     },
 
     selecionar: async () => {
-        const sql = "SELECT * FROM produtos";
+        const sql = 'SELECT * FROM produtos;';
         const [rows] = await connection.execute(sql);
         return rows;
+    },
+
+    deletar: async (id) => {
+        const sql = 'DELETE FROM produtos WHERE id = ?';
+        const values = [id];
+        const [rows] = await connection.execute(sql, values);
+        return rows;
     }
-};
+
+}
 
 export default produtoRepository;

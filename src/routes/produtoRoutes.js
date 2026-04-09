@@ -1,11 +1,12 @@
-import {Router} from 'express';
+import { Router } from 'express';
 import produtoController from '../controllers/produtoController.js';
+import uploadImage from '../middlewares/uploadImage.middleware.js';
+
 const produtoRoutes = Router();
 
-produtoRoutes.post ('/', produtoController.criar);
-produtoRoutes.put ('/', produtoController.atualizar);
-produtoRoutes.delete ('/:id', produtoController.excluir);
-produtoRoutes.get ('/', produtoController.selecionar);
-
+produtoRoutes.post('/', uploadImage, produtoController.registrar);
+produtoRoutes.put('/', produtoController.editar);
+produtoRoutes.delete('/:id', produtoController.deletar);
+produtoRoutes.get('/', produtoController.selecionar);
 
 export default produtoRoutes;
